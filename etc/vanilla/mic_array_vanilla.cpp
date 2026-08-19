@@ -87,7 +87,7 @@ pdm_rx_resources_t pdm_res = PDM_RX_RESOURCES_SDR(
                                 MIC_ARRAY_CONFIG_CLOCK_BLOCK_A);
 #else
 pdm_rx_resources_t pdm_res = PDM_RX_RESOURCES_DDR(
-                                MIC_ARRAY_CONFIG_PORT_MCLK,
+                                0x10b00,
                                 MIC_ARRAY_CONFIG_PORT_PDM_CLK,
                                 MIC_ARRAY_CONFIG_PORT_PDM_DATA,
                                 MIC_ARRAY_CONFIG_CLOCK_BLOCK_A,
@@ -109,6 +109,7 @@ void ma_vanilla_init()
   mics.Init();
   mics.SetPort(pdm_res.p_pdm_mics);
   mic_array_resources_configure(&pdm_res, MIC_ARRAY_CONFIG_MCLK_DIVIDER);
+  // printf("pdm res:%x,%x,%x,%x,%x\n",pdm_res.p_mclk,pdm_res.p_pdm_clk,pdm_res.clock_a,pdm_res.clock_b,pdm_res.p_pdm_mics);
   mic_array_pdm_clock_start(&pdm_res);
 }
 

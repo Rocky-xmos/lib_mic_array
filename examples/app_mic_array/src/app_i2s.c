@@ -22,13 +22,15 @@
 
 #define I2S_CLKBLK    XS1_CLKBLK_3
 
-
+#ifndef I2S_DATA_WIDTH
+#define I2S_DATA_WIDTH 32
+#endif
 
 static int i2s_mclk_bclk_ratio(
         const unsigned audio_clock_frequency,
         const unsigned sample_rate)
 {
-    return audio_clock_frequency / (sample_rate * (8 * sizeof(int32_t)) * I2S_CHANS_PER_FRAME);
+    return audio_clock_frequency / (sample_rate * I2S_DATA_WIDTH * I2S_CHANS_PER_FRAME);
 }
 
 
